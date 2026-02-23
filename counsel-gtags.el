@@ -319,7 +319,7 @@ If `counsel-gtags-use-input-at-point' is non-nil, will use symbol at point as
 initial input for `ivy-read'.
 
 See `counsel-gtags--async-tag-query' for more info."
-  `(ivy-read ,(alist-get type counsel-gtags--prompts-alist)
+  `(ivy-read (alist-get ,type counsel-gtags--prompts-alist)
 	     (if counsel-gtags-use-dynamic-list
 		 #'counsel-gtags--async-tag-query
 	       (counsel-gtags--sync-tag-query))
